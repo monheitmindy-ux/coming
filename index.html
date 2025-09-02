@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Confirmation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <!-- Page 1: Invitation -->
+        <div id="page1" class="form-page active">
+            <h1>Are you coming?</h1>
+            <div class="button-group">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Page 2: Learn something -->
+        <div id="page2" class="form-page">
+            <h1>Do you want to learn?</h1>
+            <div class="button-group">
+                <button id="learnYesBtn">Yes</button>
+                <button id="learnNoBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Page 3: How long (in minutes) -->
+        <div id="page3" class="form-page">
+            <h1>How long and for how long (in minutes)?</h1>
+            <form id="detailsForm" action="https://formspree.io/f/mandpyon" method="POST">
+                <div class="form-group">
+                    <label for="howLong">In how many minutes from now?</label>
+                    <input type="number" id="howLong" name="when_to_learn" min="0" placeholder="e.g., 30 minutes" required>
+                </div>
+                <div class="form-group">
+                    <label for="forHowLong">For how many minutes?</label>
+                    <input type="number" id="forHowLong" name="how_long_to_learn" min="0" placeholder="e.g., 60 minutes" required>
+                </div>
+                <input type="hidden" id="coming" name="is_coming" value="">
+                <input type="hidden" id="learning" name="wants_to_learn" value="">
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+        
+        <!-- Submission confirmation -->
+        <div id="confirmation" class="form-page">
+            <h1>Thank you!</h1>
+            <p>Your responses have been recorded.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
